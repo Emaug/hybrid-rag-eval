@@ -8,6 +8,8 @@ Nine papers (deep learning, physics, robotics, ML fairness, ML software engineer
 question -> semantic (Qdrant) + BM25 -> RRF -> GPT-5 nano (answer or abstain)
 ```
 
+**Final choice:** semantic + BM25 + RRF → GPT-5 nano, with no rerank or filter step (94.8 % answerability accuracy, 97/120 correct answers, about 4.8 s per question). **Limitations:** only 9 papers and 450 test questions, GPT-5 nano varies between runs so the gaps between variants A, B and C are within that noise, and the GPT call makes up most of the latency.
+
 ## Run
 
 Needs Docker, `OPENAI_API_KEY` in `.env`, and chunk files (`*_hybrid_chunks.json`) in `genomgangna_pdf/` (not included).
