@@ -2,6 +2,8 @@
 
 RAG over scientific PDFs that answers when the documents support it and abstains otherwise.
 
+Nine papers (deep learning, physics, robotics, ML fairness, ML software engineering) were converted with Docling (Heron layout, TableFormer tables, CodeFormulaV2 formulas) and split with its HybridChunker (max 512 tokens). Each chunk was cleaned (LaTeX normalised, extra spaces and empty chunks removed) and contextualized with its section heading before embedding.
+
 ```
 question -> semantic (Qdrant) + BM25 -> RRF -> GPT-5 nano (answer or abstain)
 ```
