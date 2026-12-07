@@ -1,47 +1,35 @@
 # hybrid-rag-eval
 
-RAG over scientific PDFs that answers only when the documents support the answer, and abstains otherwise.
-Every step is measured against a facit with three question types:
-
-- **in_doc**: the answer is in the documents
-- **near**: on topic, but not answered by the documents
-- **far**: off topic
+RAG over scientific PDFs that answers when the documents support it and abstains otherwise.
 
 ```
-question -> semantic search (Qdrant) + BM25 -> RRF -> GPT-5 nano (answer or abstain)
+question -> semantic (Qdrant) + BM25 -> RRF -> GPT-5 nano (answer or abstain)
 ```
 
 ## Run
 
-Needs Docker and an `OPENAI_API_KEY` in `.env`. The documents are not in the repo: put the chunk files
-(`*_hybrid_chunks.json`) in `genomgangna_pdf/`.
+Needs Docker, `OPENAI_API_KEY` in `.env`, and chunk files (`*_hybrid_chunks.json`) in `genomgangna_pdf/` (not included).
 
 ```bash
 docker compose up -d qdrant
-docker compose run --rm app python embed.py                       # index the chunks
-docker compose run --rm app python eval.py --compare-new-docs     # variants A, B, C
-docker compose run --rm app python eval.py --repeat-comparison    # A vs B, 3 runs each
+docker compose run --rm app python embed.py
+docker compose run --rm app python eval.py --compare-new-docs
 ```
 
-| File | What it does |
-|---|---|
-| `embed.py` | loads the chunks into Qdrant |
-| `filter.py` | the answer chain: search, Cross-Encoder, GPT-5 nano |
-| `eval.py` | scores the answers against the facit and writes reports |
-| `question/` | questions with facit |
+`filter.py` is the answer chain, `eval.py` scores it against the questions in `question/`.
 
 ## Results
 
-**What was tested.** Green is the final path, dotted orange paths were tested and dropped. Every box matches a panel in the charts below.
+What was tested (green = kept, dotted orange = dropped):
 
 ![Route map](images/route_map.png)
 
-**Each dot is one question.** Lower score = easier to filter out. Far questions should end up below the line.
+One dot per question. Blue = in_doc, orange = near, purple = far, × = abstains.
 
 ![Retrieval phases](images/phases_retrieval.png)
 ![Filter phases](images/phases_filter.png)
 ![Final variants](images/phases_variants.png)
 
-**Latency and accuracy.**
+Latency:
 
 ![Latency](images/latency.png)
