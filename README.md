@@ -32,7 +32,7 @@ docker compose run --rm app python eval.py --repeat-comparison    # A vs B, 3 ru
 
 ## Results
 
-**What was tested.** Green is the final path. Dotted orange arrows are paths that were tested and dropped.
+**What was tested.** Green is the final path, dotted orange paths were tested and dropped. Every box matches a panel in the charts below.
 
 ![Route map](images/route_map.png)
 
