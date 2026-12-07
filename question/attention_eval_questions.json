@@ -1,0 +1,352 @@
+[
+  {
+    "id": "q01",
+    "type": "exact",
+    "question": "How many identical layers are in the encoder stack?",
+    "answer": "N = 6 identical layers (the decoder also has 6).",
+    "source": "3.1"
+  },
+  {
+    "id": "q02",
+    "type": "exact",
+    "question": "What is the dimensionality of the inner layer of the position-wise feed-forward network?",
+    "answer": "d_ff = 2048 (input/output d_model = 512).",
+    "source": "3.3"
+  },
+  {
+    "id": "q03",
+    "type": "exact",
+    "question": "What value of warmup_steps was used in the learning rate schedule?",
+    "answer": "4000.",
+    "source": "5.3"
+  },
+  {
+    "id": "q04",
+    "type": "exact",
+    "question": "What beta_2 value was used for the Adam optimizer?",
+    "answer": "beta_2 = 0.98 (beta_1 = 0.9).",
+    "source": "5.3"
+  },
+  {
+    "id": "q05",
+    "type": "exact",
+    "question": "What epsilon was used in Adam?",
+    "answer": "10^-9.",
+    "source": "5.3"
+  },
+  {
+    "id": "q06",
+    "type": "exact",
+    "question": "What label smoothing value was used during training?",
+    "answer": "epsilon_ls = 0.1.",
+    "source": "5.4"
+  },
+  {
+    "id": "q07",
+    "type": "exact",
+    "question": "How many sentence pairs are in the WMT 2014 English-German training set?",
+    "answer": "About 4.5 million sentence pairs.",
+    "source": "5.1"
+  },
+  {
+    "id": "q08",
+    "type": "exact",
+    "question": "How large is the shared source-target BPE vocabulary for English-German?",
+    "answer": "About 37000 tokens.",
+    "source": "5.1"
+  },
+  {
+    "id": "q09",
+    "type": "exact",
+    "question": "What vocabulary size was used for English-French?",
+    "answer": "A 32000 word-piece vocabulary (dataset of 36M sentences).",
+    "source": "5.1"
+  },
+  {
+    "id": "q10",
+    "type": "exact",
+    "question": "Roughly how many tokens did each training batch contain?",
+    "answer": "About 25000 source tokens and 25000 target tokens.",
+    "source": "5.1"
+  },
+  {
+    "id": "q11",
+    "type": "exact",
+    "question": "How long did one training step take for the base and the big model?",
+    "answer": "About 0.4 s for base, 1.0 s for big.",
+    "source": "5.2"
+  },
+  {
+    "id": "q12",
+    "type": "exact",
+    "question": "What beam size and length penalty were used at inference?",
+    "answer": "Beam size 4, length penalty alpha = 0.6.",
+    "source": "6.1"
+  },
+  {
+    "id": "q13",
+    "type": "exact",
+    "question": "What was the maximum output length during inference?",
+    "answer": "Input length + 50, terminating early when possible.",
+    "source": "6.1"
+  },
+  {
+    "id": "q14",
+    "type": "exact",
+    "question": "How many checkpoints were averaged for the base and big models?",
+    "answer": "Last 5 checkpoints (10-minute intervals) for base, last 20 for big.",
+    "source": "6.1"
+  },
+  {
+    "id": "q15",
+    "type": "exact",
+    "question": "What sustained TFLOPS value was assumed for a P100 GPU?",
+    "answer": "9.5 TFLOPS (K80 2.8, K40 3.7, M40 6.0).",
+    "source": "6.1 footnote 5"
+  },
+  {
+    "id": "q16",
+    "type": "exact",
+    "question": "What dropout rate did the big English-French model use?",
+    "answer": "P_drop = 0.1 instead of 0.3.",
+    "source": "6.1"
+  },
+  {
+    "id": "q17",
+    "type": "semantic",
+    "question": "Why are the dot products scaled before the softmax?",
+    "answer": "For large d_k the dot products grow large, pushing softmax into regions with extremely small gradients; scaling by 1/sqrt(d_k) counteracts this.",
+    "source": "3.2.1"
+  },
+  {
+    "id": "q18",
+    "type": "semantic",
+    "question": "What is the benefit of having several attention heads instead of one?",
+    "answer": "Heads attend jointly to different representation subspaces at different positions; with a single head, averaging inhibits this.",
+    "source": "3.2.2"
+  },
+  {
+    "id": "q19",
+    "type": "semantic",
+    "question": "How does the decoder avoid looking at future tokens?",
+    "answer": "Masking: illegal connections are set to -inf in the softmax input, combined with output embeddings offset by one position.",
+    "source": "3.1, 3.2.3"
+  },
+  {
+    "id": "q20",
+    "type": "semantic",
+    "question": "Why did the authors prefer sinusoidal position encodings over learned ones?",
+    "answer": "Results were nearly identical, but sinusoids may let the model extrapolate to longer sequences than seen in training.",
+    "source": "3.5"
+  },
+  {
+    "id": "q21",
+    "type": "semantic",
+    "question": "What makes the Transformer easier to parallelize than recurrent networks?",
+    "answer": "Recurrent models compute h_t from h_{t-1} sequentially; self-attention connects all positions with O(1) sequential operations.",
+    "source": "1, 4"
+  },
+  {
+    "id": "q22",
+    "type": "semantic",
+    "question": "What drawback comes from averaging attention-weighted positions, and how is it handled?",
+    "answer": "Reduced effective resolution; counteracted with multi-head attention.",
+    "source": "2"
+  },
+  {
+    "id": "q23",
+    "type": "semantic",
+    "question": "In encoder-decoder attention, where do queries, keys and values come from?",
+    "answer": "Queries from the previous decoder layer; keys and values from the encoder output.",
+    "source": "3.2.3"
+  },
+  {
+    "id": "q24",
+    "type": "semantic",
+    "question": "Are the feed-forward weights shared across positions and layers?",
+    "answer": "Same parameters across positions, different from layer to layer; equivalent to two convolutions with kernel size 1.",
+    "source": "3.3"
+  },
+  {
+    "id": "q25",
+    "type": "semantic",
+    "question": "Which weights are shared between embeddings and the output layer?",
+    "answer": "The same matrix is used for both embedding layers and the pre-softmax linear transformation; embeddings are multiplied by sqrt(d_model).",
+    "source": "3.4"
+  },
+  {
+    "id": "q26",
+    "type": "semantic",
+    "question": "How does label smoothing affect perplexity versus BLEU?",
+    "answer": "It hurts perplexity (model becomes more unsure) but improves accuracy and BLEU.",
+    "source": "5.4"
+  },
+  {
+    "id": "q27",
+    "type": "semantic",
+    "question": "Under what condition is a self-attention layer computationally cheaper than a recurrent layer?",
+    "answer": "When sequence length n is smaller than representation dimension d, which is usual for word-piece/byte-pair sentence representations.",
+    "source": "4"
+  },
+  {
+    "id": "q28",
+    "type": "semantic",
+    "question": "What do the authors say about the interpretability of attention heads?",
+    "answer": "Individual heads learn different tasks and many show behavior related to syntactic and semantic structure.",
+    "source": "4"
+  },
+  {
+    "id": "q29",
+    "type": "equation",
+    "question": "Write the formula for scaled dot-product attention.",
+    "answer": "Attention(Q,K,V) = softmax(QK^T / sqrt(d_k)) V  (Eq. 1).",
+    "source": "3.2.1"
+  },
+  {
+    "id": "q30",
+    "type": "equation",
+    "question": "What is the formula for the learning rate schedule?",
+    "answer": "lrate = d_model^-0.5 * min(step_num^-0.5, step_num * warmup_steps^-1.5)  (Eq. 3).",
+    "source": "5.3"
+  },
+  {
+    "id": "q31",
+    "type": "equation",
+    "question": "How are the odd dimensions of the positional encoding computed?",
+    "answer": "PE(pos, 2i+1) = cos(pos / 10000^(2i/d_model)).",
+    "source": "3.5"
+  },
+  {
+    "id": "q32",
+    "type": "equation",
+    "question": "What is the formula of the position-wise feed-forward network?",
+    "answer": "FFN(x) = max(0, xW_1 + b_1)W_2 + b_2  (Eq. 2).",
+    "source": "3.3"
+  },
+  {
+    "id": "q33",
+    "type": "equation",
+    "question": "What are the shapes of the projection matrices W_i^Q and W^O?",
+    "answer": "W_i^Q in R^(d_model x d_k); W^O in R^(h*d_v x d_model).",
+    "source": "3.2.2"
+  },
+  {
+    "id": "q34",
+    "type": "equation",
+    "question": "If q and k have independent components with mean 0 and variance 1, what is the variance of q·k?",
+    "answer": "d_k (mean 0).",
+    "source": "3.2.1 footnote 4"
+  },
+  {
+    "id": "q35",
+    "type": "equation",
+    "question": "Over what range do the positional-encoding wavelengths span?",
+    "answer": "A geometric progression from 2*pi to 10000*2*pi.",
+    "source": "3.5"
+  },
+  {
+    "id": "q36",
+    "type": "equation",
+    "question": "Why is it useful that PE(pos+k) is a linear function of PE(pos)?",
+    "answer": "The authors hypothesized it lets the model easily learn to attend by relative positions.",
+    "source": "3.5"
+  },
+  {
+    "id": "q37",
+    "type": "table",
+    "question": "What BLEU scores does the base Transformer get on EN-DE and EN-FR?",
+    "answer": "27.3 (EN-DE) and 38.1 (EN-FR).",
+    "source": "Table 2"
+  },
+  {
+    "id": "q38",
+    "type": "table",
+    "question": "How many FLOPs were used to train Transformer (big)?",
+    "answer": "2.3 · 10^19.",
+    "source": "Table 2"
+  },
+  {
+    "id": "q39",
+    "type": "table",
+    "question": "Which previous model had the highest EN-FR BLEU, and what was it?",
+    "answer": "ConvS2S Ensemble with 41.29.",
+    "source": "Table 2"
+  },
+  {
+    "id": "q40",
+    "type": "table",
+    "question": "What are the per-layer complexity and maximum path length of restricted self-attention?",
+    "answer": "O(r·n·d) complexity, O(n/r) maximum path length.",
+    "source": "Table 1"
+  },
+  {
+    "id": "q41",
+    "type": "table",
+    "question": "What is the maximum path length for a convolutional layer?",
+    "answer": "O(log_k(n)) (with dilated convolutions).",
+    "source": "Table 1"
+  },
+  {
+    "id": "q42",
+    "type": "table",
+    "question": "How does a single attention head (h = 1) perform in the model variations?",
+    "answer": "PPL 5.29, BLEU 24.9 — 0.9 BLEU worse than the best setting.",
+    "source": "Table 3 (A)"
+  },
+  {
+    "id": "q43",
+    "type": "table",
+    "question": "How many parameters does the big Transformer have?",
+    "answer": "213 million.",
+    "source": "Table 3"
+  },
+  {
+    "id": "q44",
+    "type": "table",
+    "question": "Which change in rows (C) gives the best dev BLEU?",
+    "answer": "d_ff = 4096 with BLEU 26.2 (90M params).",
+    "source": "Table 3 (C)"
+  },
+  {
+    "id": "q45",
+    "type": "table",
+    "question": "What happens when dropout is set to 0.0?",
+    "answer": "PPL 5.77, BLEU 24.6 — clearly worse, dropout helps avoid over-fitting.",
+    "source": "Table 3 (D)"
+  },
+  {
+    "id": "q46",
+    "type": "table",
+    "question": "What does reducing the key size d_k to 16 do, and what do the authors conclude?",
+    "answer": "BLEU drops to 25.1; determining compatibility is not easy and a more sophisticated function than dot product may help.",
+    "source": "Table 3 (B), 6.2"
+  },
+  {
+    "id": "q47",
+    "type": "multi_hop",
+    "question": "How long and on what hardware was the big model trained, and what EN-DE BLEU did it reach?",
+    "answer": "300,000 steps (3.5 days) on 8 NVIDIA P100 GPUs; 28.4 BLEU.",
+    "source": "5.2, 6.1"
+  },
+  {
+    "id": "q48",
+    "type": "multi_hop",
+    "question": "How does the complexity of a separable convolution compare to the Transformer's layer?",
+    "answer": "O(k·n·d + n·d^2); even with k = n it equals a self-attention layer plus a point-wise feed-forward layer.",
+    "source": "4"
+  },
+  {
+    "id": "q49",
+    "type": "multi_hop",
+    "question": "Which earlier models used convolutions to reduce sequential computation, and how do their path operations scale?",
+    "answer": "Extended Neural GPU, ByteNet (logarithmic) and ConvS2S (linear) in the distance between positions.",
+    "source": "2"
+  },
+  {
+    "id": "q50",
+    "type": "negative",
+    "question": "Does the paper report results on image or audio tasks?",
+    "answer": "No. It only mentions plans to extend the Transformer to images, audio and video in future work.",
+    "source": "7"
+  }
+]

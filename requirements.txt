@@ -1,3 +1,6 @@
 openai
 python-dotenv
 qdrant-client
+rank_bm25
+fastembed
+transformers<5

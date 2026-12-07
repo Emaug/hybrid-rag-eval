@@ -3,3 +3,8 @@ data/
 __pycache__/
 *.pyc
 venv/
+
+# documents, results and report sources are not pushed
+genomgangna_pdf/
+results/
+report/
